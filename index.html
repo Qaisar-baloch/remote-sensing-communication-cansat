@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanSat | Flight review</title><link rel="stylesheet" href="theme.css">
+<header><div><small>CanSat / Ground station</small><h1>Flight review</h1></div>
+<label>Open GCS log<br><input type="file" id="file" accept=".csv,.txt,.log"></label></header>
+<p id="error" role="alert"></p>
+<p id="status"></p>
+<div class="tiles" id="tiles"></div>
+<section>
+<div class="row"><h2>Packet trace</h2><select aria-label="Sensor" id="channel"></select></div>
+<canvas aria-label="Selected sensor by received sample"></canvas>
+<div class="row"><button class="primary" id="play">Play</button>
+<input id="step" aria-label="Sample" type="range" min="0" value="0">
+<output id="stamp"></output><button id="reset">Demo</button></div>
+</section>
+<section><small>Current packet</small><p id="detail"></p>
+<button id="save">Export valid rows ↓</button></section>
+<details><summary>How the signal travels</summary>
+<p>The ESP32 combines RTC time, GPS, BMP280 readings, MPU6050 angles and ADC voltage. LoRa carries one CSV row to the receiver, which prints it over serial at 115200 baud. The camera has a separate data path.</p>
+<p>The GPS flag reflects isUpdated(), not speed or fix validity. ADC volts are not calibrated battery voltage. The chart uses sample order. Replay advances four samples per second independent of RTC time.</p></details>
+<script src="chart.js"></script><script src="flight.js"></script></html>
