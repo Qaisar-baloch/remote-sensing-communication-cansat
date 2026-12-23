@@ -1,5 +1,12 @@
 # Remote Sensing Communication CanSat 🛰️
 
+## Replay CanSat telemetry in a browser
+
+Open `index.html` from a local checkout. Play the synthetic descent or import a 115200-baud GCS serial capture (up to 5 MB and 30,000 valid packets). Scrub by sample, select a sensor, inspect skipped IDs and export valid rows. Files stay in the browser. The ESP32 reads RTC, packet ID, latitude, longitude, GPS update flag, temperature, pressure, relative altitude, roll, pitch and ADC volts in that order. This follows the transmitter and Sensors.cpp, including the flag instead of the speed listed in the old comment. Camera data is separate. Firmware is unchanged.
+
+Run `node test-flight.cjs`. Parser, invalid input and gap checks passed with a stub UI. Hardware capture, browser rendering and downloads need manual verification.
+
+
 **2nd Place — 10th International Iran CanSat Competition 2024**  
 **Best Project of the Year — SUPARCO Institute of Technical Training**
 
